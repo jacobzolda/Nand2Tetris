@@ -25,4 +25,4 @@ cd vm_translator/v2 && python vm_translator_v2.py out.asm ./fibonacci  # -> fibo
 The `.hdl` files require the nand2tetris hardware simulator (free, from the link above) to load and test interactively; the `.tst` scripts included alongside each chip are the ones used to verify it.
 
 ---
-*Completed as coursework for ECE-350 at Drexel University; shared for portfolio purposes. Assignment specs, the course's HDL guide, and quiz materials have been removed — this contains only my own implementation. See nand2tetris.org for the original course materials and project specs.*
+*Completed as coursework for ECE-350 at Drexel University; shared for portfolio purposes. Assignment specs, the course's HDL guide, and quiz materials have been removed, this contains only my own implementation. See nand2tetris.org for the original course materials and project specs.*
