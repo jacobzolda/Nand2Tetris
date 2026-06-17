@@ -1,0 +1,17 @@
+/**
+ * 16-bit carry-select adder constructed using four 4-bit ripple-carry adders.
+ * Author: Naga Kandasamy
+ * Date created: September 27, 2024 
+ * Date modified: July 3, 2025
+ * 
+ * Student name(s): 
+ * Date modified: 
+ */
+
+ CHIP CarrySelectAdder16 {
+    IN x[16], y[16];    // 16-bit inputs
+    OUT z[16];          //  16-bit output
+
+    PARTS: 
+    // FIXME: provide your solution
+}

@@ -1,0 +1,23 @@
+/**
+ * Full-adder stage computes the sum of three bits.
+ * Author: Naga Kandasamy
+ * Date created: June 29, 2020
+ * Date modified: July 3, 2024
+ * 
+ * Student name(s):
+ * Date modified: 
+ */
+
+CHIP FullAdder {
+    IN x, y, cin;  // Inputs: x_i, y_i, and c_{i-1}
+    OUT z, cout;   // Outputs: z_i and c_i
+
+    PARTS:
+    Xor(a=x, b=y, out=xyXor);   // xyXor = x XOR y
+    Xor(a=xyXor, b=cin, out=z); // z = x XOR y XOR cin
+
+    And(a=x, b=y, out=xyAnd);   // xyAnd = x ^ y
+    And(a=xyXor, b=cin, out=pcarry);
+    Or(a=xyAnd, b=pcarry, out=cout);    
+    
+}

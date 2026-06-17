@@ -1,0 +1,28 @@
+/**
+ * A 16-bit counter with load and reset control bits.
+ * if      (reset[t] == 1) out[t+1] = 0
+ * else if (load[t] == 1)  out[t+1] = in[t]
+ * else if (inc[t] == 1)   out[t+1] = out[t] + 1  (integer addition)
+ * else                    out[t+1] = out[t]
+ * 
+ * Author: Naga Kandasamy
+ * Date created: July 14, 2020
+ * Date modified: July 7, 2025
+ * 
+ * Student name(s): Jacob Zolda
+ * Date modified: 17JUL25
+ *
+ */
+
+CHIP PC {
+    IN in[16], load, inc, reset;
+    OUT out[16];
+
+    PARTS:
+    Register(in=resetOut, load=true, out=out, out=regOut);
+    Inc16(in=regOut, out=incOut);
+
+    Mux16(a=loadOut, b[0..15]=false, sel=reset, out=resetOut); // reset mux
+    Mux16(a=incrOut, b=in, sel=load, out=loadOut); // load mux
+    Mux16(a=regOut, b=incOut, sel=inc, out=incrOut); // incr mux    
+}

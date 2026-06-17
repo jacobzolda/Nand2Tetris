@@ -1,0 +1,17 @@
+/**
+ * 16-bit ripple carry adder constructed using four 4-bit ripple-carry adders.
+ * Author: Naga Kandasamy
+ * Date created: July 9, 2020
+ * Date modified: July 3, 2025
+ * 
+ * Student name(s): 
+ * Date modified: 
+ */
+
+ CHIP RippleCarryAdder16 {
+    IN x[16], y[16];    // 16-bit inputs
+    OUT z[16];          //  16-bit output
+
+    PARTS: 
+    // FIXME: provide your solution here 
+}

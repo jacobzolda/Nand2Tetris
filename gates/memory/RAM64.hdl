@@ -1,0 +1,42 @@
+/**
+ * Memory of 64 registers, each 16 bit-wide. Out holds the value
+ * stored at the memory location specified by address. If load==1, then 
+ * the in value is loaded into the memory location specified by address 
+ * (the loaded value will be emitted to out from the next time step onward).
+ * 
+ * Author: Naga Kandasamy
+ * Date created: July 12, 2020
+
+ * Student name(s): Jacob Zolda
+ * Date modified: 17JUL25
+ *
+ * Notes: Hardware project from the book "The Elements of Computing Systems" by Nisan and Schocken, MIT Press.
+ */
+
+CHIP RAM64 {
+    IN in[16], load, address[6];
+    OUT out[16];
+
+    /* Implementation tip: A larger RAM unit can be built by grouping smaller RAM-parts together.
+       Think about the RAM’s address input as consisting of two fields: 
+       one field can be used to select a RAM-part;
+       the other field can be used to select a register within that RAM-part
+       Use mux/demux logic to effect this addressing scheme.
+*/
+    PARTS:
+    // demultiplexer
+    DMux8Way(in=load, sel=address[0..2], a=dA, b=dB, c=dC, d=dD, e=dE, f=dF, g=dG, h=dH);
+    
+    // 8 RAM8s
+    RAM8(in=in, load=dA, address=address[3..5], out=memA);
+    RAM8(in=in, load=dB, address=address[3..5], out=memB);
+    RAM8(in=in, load=dC, address=address[3..5], out=memC);
+    RAM8(in=in, load=dD, address=address[3..5], out=memD);
+    RAM8(in=in, load=dE, address=address[3..5], out=memE);
+    RAM8(in=in, load=dF, address=address[3..5], out=memF);
+    RAM8(in=in, load=dG, address=address[3..5], out=memG);
+    RAM8(in=in, load=dH, address=address[3..5], out=memH);
+
+    // multiplexer
+    Mux8Way16(a=memA, b=memB, c=memC, d=memD, e=memE, f=memF, g=memG, h=memH, sel=address[0..2], out=out);
+}
